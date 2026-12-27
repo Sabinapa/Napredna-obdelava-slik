@@ -1,0 +1,18 @@
+=== Adam, lr=1e-3, MSE, BN
+korak    500/1000 | vzorcev    8000 | izguba 0.00168 | val PSNR 28.43 dB | 117 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.00176 | val PSNR 29.03 dB | 223 s
+=== Adam, lr=3e-4, MSE, BN
+korak    500/1000 | vzorcev    8000 | izguba 0.00206 | val PSNR 27.48 dB | 117 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.00177 | val PSNR 28.21 dB | 213 s
+=== Adam, lr=3e-3, MSE, BN
+korak    500/1000 | vzorcev    8000 | izguba 0.00166 | val PSNR 28.35 dB | 95 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.00152 | val PSNR 27.85 dB | 190 s
+=== Adam, lr=1e-3, MAE, BN
+korak    500/1000 | vzorcev    8000 | izguba 0.02806 | val PSNR 27.92 dB | 93 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.03031 | val PSNR 28.25 dB | 182 s
+=== AdamW, lr=1e-3, MSE, BN
+korak    500/1000 | vzorcev    8000 | izguba 0.00168 | val PSNR 28.43 dB | 90 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.00177 | val PSNR 29.03 dB | 180 s
+=== Adam, lr=1e-3, MSE, Dropout
+korak    500/1000 | vzorcev    8000 | izguba 0.00270 | val PSNR 26.51 dB | 84 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.00198 | val PSNR 27.36 dB | 167 s

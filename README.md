@@ -1,0 +1,43 @@
+# Napredna uporaba slik
+
+Laboratorijske vaje pri predmetu **Napredna uporaba slik** (FERI, magistrski študij).
+Vsaka vaja je v svoji mapi z navodili, kodo v Pythonu in poročilom v obliki Jupyter zvezka.
+
+**Avtorica:** Sabina Paurič
+
+## Vaje
+
+| # | Vaja | Opis | Mapa |
+|---|---|---|---|
+| 1 | Odstranjevanje šuma | Nevronska mreža za odstranjevanje Gaussovega in pegastega šuma, zgledovana po filtriranju z ohranjanjem robov | [`Odstranjevanje-suma/`](Odstranjevanje-suma/) |
+
+## Vaja 1 – Odstranjevanje šuma
+
+Mreža **EPSFilterNet** ima dve veji:
+- **veja filtrov**: vsak barvni kanal (R, G, B) filtrira z 8 naučljivimi linearnimi filtri 11 × 11,
+- **veja uteži**: 3 ResNet bloki (32 kanalov) in softmax za vsak piksel izbereta, kateri filtri se uporabijo.
+
+Izhod je utežena vsota filtriranih slik. Mreža se tako sama nauči glajenja, ki ohranja robove.
+
+Učni podatki so umetne slike 256 × 256 z naključnimi trikotniki, štirikotniki, elipsami in zvezdami, ki jim dodamo aditivni Gaussov šum ali multiplikativni pegast šum (σ ∈ [0.1, 0.3]).
+
+**Rezultati** (1000 testnih slik, povprečni PSNR):
+
+| šum | zašumljena | mediana 5×5 | bilateralni | **mreža** |
+|---|---|---|---|---|
+| aditivni | 15.5 dB | 24.5 dB | 20.7 dB | **30.1 dB** |
+| multiplikativni | 20.3 dB | 27.7 dB | 28.2 dB | **34.8 dB** |
+
+Struktura mape je opisana v [`Odstranjevanje-suma/README.md`](Odstranjevanje-suma/README.md).
+
+## Zagon
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install opencv-python numpy matplotlib scikit-image torchinfo jupyter pytest
+```
+
+Nato odprite `Odstranjevanje-suma/porocilo.ipynb`. Naučena modela sta v `Odstranjevanje-suma/models/`.
+Ponovno učenje: `cd Odstranjevanje-suma` in `python train.py final`.

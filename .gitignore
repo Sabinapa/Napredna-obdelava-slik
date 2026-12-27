@@ -1,0 +1,15 @@
+# Python okolje in predpomnilnik
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Claude Code
+.claude/
+
+# Generirane datoteke za oddajo (ustvarijo se iz zvezka)
+**/oddaja/
+
+# Word začasne datoteke
+~$*.docx

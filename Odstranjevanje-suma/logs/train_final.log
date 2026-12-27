@@ -1,0 +1,16 @@
+=== Končno učenje: noise_add
+korak   1000/6250 | vzorcev   16000 | izguba 0.00201 | val PSNR 28.65 dB | 188 s
+korak   2000/6250 | vzorcev   32000 | izguba 0.00139 | val PSNR 29.50 dB | 368 s
+korak   3000/6250 | vzorcev   48000 | izguba 0.00125 | val PSNR 29.88 dB | 549 s
+korak   4000/6250 | vzorcev   64000 | izguba 0.00118 | val PSNR 29.74 dB | 729 s
+korak   5000/6250 | vzorcev   80000 | izguba 0.00138 | val PSNR 30.11 dB | 909 s
+korak   6000/6250 | vzorcev   96000 | izguba 0.00124 | val PSNR 30.15 dB | 1089 s
+korak   6250/6250 | vzorcev  100000 | izguba 0.00097 | val PSNR 30.18 dB | 1134 s
+=== Končno učenje: noise_mul
+korak   1000/6250 | vzorcev   16000 | izguba 0.00076 | val PSNR 32.21 dB | 178 s
+korak   2000/6250 | vzorcev   32000 | izguba 0.00058 | val PSNR 34.03 dB | 356 s
+korak   3000/6250 | vzorcev   48000 | izguba 0.00052 | val PSNR 34.42 dB | 534 s
+korak   4000/6250 | vzorcev   64000 | izguba 0.00045 | val PSNR 34.45 dB | 713 s
+korak   5000/6250 | vzorcev   80000 | izguba 0.00039 | val PSNR 34.81 dB | 895 s
+korak   6000/6250 | vzorcev   96000 | izguba 0.00044 | val PSNR 34.78 dB | 1074 s
+korak   6250/6250 | vzorcev  100000 | izguba 0.00035 | val PSNR 34.94 dB | 1119 s

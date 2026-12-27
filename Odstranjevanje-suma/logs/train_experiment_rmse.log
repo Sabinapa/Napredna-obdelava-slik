@@ -1,0 +1,3 @@
+=== Adam, lr=1e-3, RMSE, BN
+korak    500/1000 | vzorcev    8000 | izguba 0.04051 | val PSNR 28.56 dB | 103 s
+korak   1000/1000 | vzorcev   16000 | izguba 0.04190 | val PSNR 28.94 dB | 198 s
