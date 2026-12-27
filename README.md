@@ -10,6 +10,7 @@ Vsaka vaja je v svoji mapi z navodili, kodo v Pythonu in poročilom v obliki Jup
 | # | Vaja | Opis | Mapa |
 |---|---|---|---|
 | 1 | Odstranjevanje šuma | Nevronska mreža za odstranjevanje Gaussovega in pegastega šuma, zgledovana po filtriranju z ohranjanjem robov | [`Odstranjevanje-suma/`](Odstranjevanje-suma/) |
+| 2 | Semantična segmentacija | Mreža U-Net, ki na sliki označi piksle besedila, naučena na umetnih slikah iz fotografij DIV2K | [`semanticna-segmentacija/`](semanticna-segmentacija/) |
 
 ## Vaja 1 – Odstranjevanje šuma
 
@@ -30,6 +31,22 @@ Učni podatki so umetne slike 256 × 256 z naključnimi trikotniki, štirikotnik
 
 Struktura mape je opisana v [`Odstranjevanje-suma/README.md`](Odstranjevanje-suma/README.md).
 
+## Vaja 2 – Semantična segmentacija
+
+Zmanjšana mreža **U-Net** (32–64–128 filtrov, dno 256, 1,93 milijona parametrov) za vsak piksel pove, ali pripada besedilu.
+Učne slike nastanejo sproti: na izrez fotografije DIV2K se izpiše naključno besedilo s teksturo druge fotografije, sledijo
+rotacija, skaliranje, preslikave in učinki kamere (svetlost, neostrina, šum, JPEG). Učenje traja 1000 epoh po 1024 novih slik.
+
+**Rezultati** (1000 umetnih testnih slik, povprečje ± standardni odklon):
+
+| metrika | rezultat |
+|---|---|
+| IoU | **0,777 ± 0,241** |
+| Dice | **0,846 ± 0,211** |
+
+Na pravih fotografijah mreža najde večino velikih napisov, drobno besedilo pa pogosto spregleda.
+Priprava zbirke DIV2K in struktura mape sta opisani v [`semanticna-segmentacija/README.md`](semanticna-segmentacija/README.md).
+
 ## Zagon
 
 ```bash
@@ -39,5 +56,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install opencv-python numpy matplotlib scikit-image torchinfo jupyter pytest
 ```
 
-Nato odprite `Odstranjevanje-suma/porocilo.ipynb`. Naučena modela sta v `Odstranjevanje-suma/models/`.
-Ponovno učenje: `cd Odstranjevanje-suma` in `python train.py final`.
+Nato odprite `porocilo.ipynb` v mapi posamezne vaje. Naučeni modeli so v podmapi `models/`.
+
+- **Vaja 1**, ponovno učenje: `cd Odstranjevanje-suma` in `python train.py final`.
+- **Vaja 2** potrebuje tudi zbirko DIV2K (približno 4 GB), ponovno učenje: `cd semanticna-segmentacija` in `python train.py`.

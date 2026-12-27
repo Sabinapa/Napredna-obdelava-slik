@@ -13,3 +13,12 @@ __pycache__/
 
 # Word začasne datoteke
 ~$*.docx
+
+# Podatkovne zbirke (prevelike za git)
+**/datasets/
+
+# Stanje za nadaljevanje učenja (naučeni modeli so v model_*.pt)
+**/checkpoint.pt
+
+# Vzorčno poročilo (tuje gradivo, ostane samo lokalno)
+semanticna-segmentacija/zapiski/
