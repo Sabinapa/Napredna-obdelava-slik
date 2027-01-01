@@ -11,6 +11,7 @@ Vsaka vaja je v svoji mapi z navodili, kodo v Pythonu in poročilom v obliki Jup
 |---|---|---|---|
 | 1 | Odstranjevanje šuma | Nevronska mreža za odstranjevanje Gaussovega in pegastega šuma, zgledovana po filtriranju z ohranjanjem robov | [`Odstranjevanje-suma/`](Odstranjevanje-suma/) |
 | 2 | Semantična segmentacija | Mreža U-Net, ki na sliki označi piksle besedila, naučena na umetnih slikah iz fotografij DIV2K | [`semanticna-segmentacija/`](semanticna-segmentacija/) |
+| 3 | Doslikava | Zmanjšan U-Net z delno konvolucijo, ki zapolni manjkajoče dele slike | [`Doslikava/`](Doslikava/) |
 
 ## Vaja 1 – Odstranjevanje šuma
 
@@ -47,6 +48,20 @@ rotacija, skaliranje, preslikave in učinki kamere (svetlost, neostrina, šum, J
 Na pravih fotografijah mreža najde večino velikih napisov, drobno besedilo pa pogosto spregleda.
 Priprava zbirke DIV2K in struktura mape sta opisani v [`semanticna-segmentacija/README.md`](semanticna-segmentacija/README.md).
 
+## Vaja 3 – Doslikava
+
+Zmanjšana mreža **U-Net z delno konvolucijo** (427.875 parametrov) zapolni luknje v obliki debelih črt. Delna konvolucija
+uporabi samo znane piksle, rezultat pa popravi glede na njihovo število. Učenje traja 1000 epoh po 1024 novih slik.
+
+**Rezultati** (1000 umetnih testnih slik, samo v luknjah, povprečje ± standardni odklon):
+
+| metoda | L1 | PSNR [dB] | SSIM |
+|---|---|---|---|
+| OpenCV (Telea) | 0,0497 ± 0,0352 | 25,06 ± 7,92 | 0,664 ± 0,188 |
+| **mreža** | **0,0444 ± 0,0316** | **25,69 ± 7,11** | **0,691 ± 0,175** |
+
+Gladke površine in večje robove zapolni dobro, drobno teksturo zgladi. Struktura mape je opisana v [`Doslikava/README.md`](Doslikava/README.md).
+
 ## Zagon
 
 ```bash
@@ -60,3 +75,4 @@ Nato odprite `porocilo.ipynb` v mapi posamezne vaje. Naučeni modeli so v podmap
 
 - **Vaja 1**, ponovno učenje: `cd Odstranjevanje-suma` in `python train.py final`.
 - **Vaja 2** potrebuje tudi zbirko DIV2K (približno 4 GB), ponovno učenje: `cd semanticna-segmentacija` in `python train.py`.
+- **Vaja 3** uporablja isto zbirko DIV2K kot vaja 2, ponovno učenje: `cd Doslikava` in `python train.py`.
